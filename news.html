@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hippo Valley High - News Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Fredoka',sans-serif;
+}
+
+body{
+    background:#0b1220;
+    color:white;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:25px;
+    background:linear-gradient(90deg,#1e3a8a,#0ea5e9);
+}
+
+header h1{
+    font-size:40px;
+}
+
+/* NAV FILTER */
+.nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:20px;
+}
+
+.nav button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background:#1e3a8a;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.nav button:hover{
+    background:#0ea5e9;
+    transform:scale(1.05);
+}
+
+/* SECTION */
+.section{
+    display:none;
+    padding:20px;
+}
+
+.section.active{
+    display:block;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+/* CARD */
+.card{
+    background:#111c33;
+    border-radius:12px;
+    padding:15px;
+    cursor:pointer;
+    transition:0.4s ease;
+    overflow:hidden;
+    position:relative;
+}
+
+.card:hover{
+    transform:scale(1.03);
+    background:#162447;
+}
+
+/* EXPAND EFFECT (Netflix style) */
+.details{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s ease;
+    opacity:0.9;
+    margin-top:10px;
+    font-size:14px;
+    line-height:1.5em;
+}
+
+.card.active .details{
+    max-height:200px;
+}
+
+/* TAG */
+.tag{
+    font-size:12px;
+    color:#0ea5e9;
+    margin-top:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>School News Portal</h1>
+</header>
+
+<!-- NAVIGATION -->
+<div class="nav">
+    <button onclick="showSection('all')">All</button>
+    <button onclick="showSection('sports')">Sports</button>
+    <button onclick="showSection('academics')">Academics</button>
+    <button onclick="showSection('events')">Events</button>
+</div>
+
+<!-- ================= ALL ================= -->
+<div id="all" class="section active">
+
+<div class="grid">
+
+    <div class="card" onclick="toggle(this)">
+        <h3>School Term Begins</h3>
+        <div class="details">
+            The new academic term has officially started. Students are expected to attend all lessons punctually.
+            Teachers have introduced updated schemes of work for better performance and preparation.
+        </div>
+        <div class="tag">Academics</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+        <h3>Football Trials Announced</h3>
+        <div class="details">
+            Trials for the school football team will begin next week. Students must bring proper sportswear.
+            Coaches will assess teamwork, fitness, and technical ability during selection.
+        </div>
+        <div class="tag">Sports</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+        <h3>Prize Giving Ceremony</h3>
+        <div class="details">
+            The annual prize giving event will celebrate outstanding academic and sporting achievements.
+            Parents and guardians are invited to attend this prestigious school event.
+        </div>
+        <div class="tag">Events</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+        <h3>Innovation Hub Projects</h3>
+        <div class="details">
+            Students are developing digital projects including websites and coding prototypes.
+            The ICT department encourages creativity and problem-solving through technology.
+        </div>
+        <div class="tag">Academics</div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+        <h3>Athletics Season Opens</h3>
+        <div class="details">
+            Track and field training has officially begun. Students will compete in sprinting and endurance events.
+            Selection will determine the school’s representative team.
+        </div>
+        <div class="tag">Sports</div>
+    </div>
+
+</div>
+</div>
+
+<!-- ================= SPORTS ================= -->
+<div id="sports" class="section">
+<div class="grid">
+
+<div class="card" onclick="toggle(this)">
+<h3>Football Training</h3>
+<div class="details">Intensive training is underway focusing on ball control, stamina, and teamwork for upcoming matches.</div>
+<div class="tag">Sports</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Hockey Team Update</h3>
+<div class="details">The hockey squad is improving passing accuracy and defensive coordination during training sessions. Come and join controlling the ball!</div>
+<div class="tag">Sports</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Cricket Development</h3>
+<div class="details">New players are joining the cricket program, focusing on batting, bowling, and match awareness. Be part of making the National team.</div>
+<div class="tag">Sports</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Athletics Trials</h3>
+<div class="details">Athletes are competing in trials for sprinting, long distance, and field events selection on the 15th of January 2026.</div>
+<div class="tag">Sports</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Darts & Chess Growth</h3>
+<div class="details">Students are engaging in mental sports like chess and darts to improve focus and strategy skills. Health is wealth! 😎</div>
+<div class="tag">Sports</div>
+</div>
+
+</div>
+</div>
+
+<!-- ================= ACADEMICS ================= -->
+<div id="academics" class="section">
+<div class="grid">
+
+<div class="card" onclick="toggle(this)">
+<h3>Revision Material Released</h3>
+<div class="details">Extra notes for Mathematics, Chemistry, and Physics have been distributed for exam preparation. Come get yours!</div>
+<div class="tag">Academics</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>ICT Innovation Projects</h3>
+<div class="details">Students are building websites and coding systems under the Innovation Hub program. Join to not be left out!</div>
+<div class="tag">Academics</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Library Expansion</h3>
+<div class="details">New books and digital learning resources have been added to improve research and learning. Make reading a part of your nature!</div>
+<div class="tag">Academics</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Science Fair Prep</h3>
+<div class="details">Students are preparing experiments for the upcoming inter-house science exhibition on the 25th of August at St.Mary's Mission School.</div>
+<div class="tag">Academics</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Exam Timetable Update</h3>
+<div class="details">The revised examination timetable has been released and is available on notice boards.Wish you all good luck! 🙂</div>
+<div class="tag">Academics</div>
+</div>
+
+</div>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<div id="events" class="section">
+<div class="grid">
+
+<div class="card" onclick="toggle(this)">
+<h3>Speech & Debate</h3>
+<div class="details">Students will participate in a public speaking competition promoting confidence and communication skills on the 31st of November 2026 at Chiredzi Government High School.</div>
+<div class="tag">Events</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Cultural Day</h3>
+<div class="details">A celebration of cultural diversity showcasing music, dance, and traditional attire. Don't be let yourself lose out the fun</div>
+<div class="tag">Events</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Leadership Training</h3>
+<div class="details">Prefects and club leaders are undergoing leadership development workshops. School development is our movement.</div>
+<div class="tag">Events</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>Career Guidance Day</h3>
+<div class="details">Professionals will visit the school to guide students on future career paths and opportunities. Don't lose and opportunity to learn something new!</div>
+<div class="tag">Events</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<h3>School Assembly Highlights</h3>
+<div class="details">Weekly assembly includes announcements, awards, and motivational talks for students. Dont miss out!</div>
+<div class="tag">Events</div>
+</div>
+
+</div>
+</div>
+
+<script>
+function showSection(id){
+    document.querySelectorAll('.section').forEach(sec=>{
+        sec.classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+}
+
+function toggle(card){
+    card.classList.toggle('active');
+}
+</script>
+
+</body>
+</html>

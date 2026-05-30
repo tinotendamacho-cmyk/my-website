@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | Hippo Valley High School</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Fredoka',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#000,#111,#1a1a1a);
+color:white;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+/* BACKGROUND GLOW */
+
+.gold-glow{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:
+radial-gradient(circle at 20% 20%,rgba(255,215,0,0.15),transparent 40%),
+radial-gradient(circle at 80% 80%,rgba(255,215,0,0.12),transparent 40%);
+z-index:-3;
+}
+
+/* ROTATING CUBE */
+
+.scene{
+position:fixed;
+right:8%;
+top:20%;
+width:150px;
+height:150px;
+perspective:1000px;
+z-index:-1;
+}
+
+.cube{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+animation:spin 15s linear infinite;
+}
+
+.cube div{
+position:absolute;
+width:150px;
+height:150px;
+background:rgba(255,215,0,0.15);
+border:2px solid gold;
+box-shadow:0 0 25px gold;
+}
+
+.front{transform:translateZ(75px);}
+.back{transform:rotateY(180deg) translateZ(75px);}
+.right{transform:rotateY(90deg) translateZ(75px);}
+.left{transform:rotateY(-90deg) translateZ(75px);}
+.top{transform:rotateX(90deg) translateZ(75px);}
+.bottom{transform:rotateX(-90deg) translateZ(75px);}
+
+@keyframes spin{
+100%{
+transform:rotateX(360deg) rotateY(360deg);
+}
+}
+
+/* HEADER */
+
+.hero{
+text-align:center;
+padding:80px 20px 40px;
+}
+
+.hero h1{
+font-size:3rem;
+color:gold;
+text-shadow:0 0 20px gold;
+}
+
+.hero p{
+max-width:800px;
+margin:20px auto;
+font-size:1.1rem;
+opacity:0.9;
+}
+
+/* CONTACT CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+padding:40px;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,215,0,0.3);
+border-radius:25px;
+overflow:hidden;
+transition:0.4s;
+cursor:pointer;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:scale(1.08);
+box-shadow:0 0 40px rgba(255,215,0,0.4);
+}
+
+.card-top{
+font-size:5rem;
+text-align:center;
+padding:30px;
+}
+
+.card-content{
+padding:25px;
+text-align:center;
+}
+
+.card-content h2{
+color:gold;
+margin-bottom:15px;
+}
+
+.card-content p{
+line-height:1.7;
+margin-bottom:20px;
+}
+
+.hidden-btn{
+max-height:0;
+overflow:hidden;
+transition:0.4s;
+}
+
+.card.active .hidden-btn{
+max-height:120px;
+margin-top:15px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 25px;
+border-radius:30px;
+text-decoration:none;
+font-weight:600;
+background:gold;
+color:black;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* FOOTER */
+
+.footer{
+text-align:center;
+padding:40px;
+color:gold;
+font-size:0.95rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="gold-glow"></div>
+
+<!-- ROTATING CUBE -->
+<div class="scene">
+<div class="cube">
+<div class="front"></div>
+<div class="back"></div>
+<div class="right"></div>
+<div class="left"></div>
+<div class="top"></div>
+<div class="bottom"></div>
+</div>
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Contact Hippo Valley High School</h1>
+
+<p>
+Connect with Hippo Valley High School through our official social media platforms and contact channels.
+Stay informed about school activities, achievements, events, academic updates and community engagement.
+</p>
+
+</section>
+
+<!-- CONTACT CARDS -->
+
+<section class="cards">
+
+<!-- INSTAGRAM -->
+
+<div class="card">
+<div class="card-top">📸</div>
+
+<div class="card-content">
+
+<h2>Instagram</h2>
+
+<p>
+Follow our official Instagram page for student activities, school highlights,
+sports achievements, events, leadership initiatives and daily campus life.
+</p>
+
+<div class="hidden-btn">
+<a class="btn"
+href="https://www.instagram.com/hippo.valleyhighschoolofficial?igsh=MXFtYnJzbzljaHQwdg=="
+target="_blank">
+Visit Instagram
+</a>
+</div>
+
+</div>
+</div>
+
+<!-- FACEBOOK -->
+
+<div class="card">
+<div class="card-top">📘</div>
+
+<div class="card-content">
+
+<h2>Facebook</h2>
+
+<p>
+Visit our Facebook page to stay connected with school news,
+announcements, academic achievements and community programs.
+</p>
+
+<div class="hidden-btn">
+<a class="btn"
+href="https://www.facebook.com/share/1BTZb7vFwi/"
+target="_blank">
+Visit Facebook
+</a>
+</div>
+
+</div>
+</div>
+
+<!-- PHONE -->
+
+<div class="card">
+<div class="card-top">☎️</div>
+
+<div class="card-content">
+
+<h2>Call School</h2>
+
+<p>
+Contact the school administration directly through the official
+telephone line for inquiries, admissions and school information.
+</p>
+
+<div class="hidden-btn">
+<a class="btn"
+href="tel:0289697">
+Call Now
+</a>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<div class="footer">
+Developed by GOWERA Elite Dynamics
+</div>
+
+<script>
+
+/* NETFLIX EXPAND EFFECT */
+
+document.querySelectorAll('.card').forEach(card=>{
+
+card.addEventListener('click',()=>{
+
+document.querySelectorAll('.card').forEach(c=>{
+if(c!==card){
+c.classList.remove('active');
+}
+});
+
+card.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
